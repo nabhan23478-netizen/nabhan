@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧩 Teka-Teki 110 Level</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+:root{ --bg:linear-gradient(135deg,#0f172a,#312e81,#4c1d95); --card:rgba(15,23,42,.92); --text:#f1f5f9; --input:#0f172a; --inputText:#f1f5f9; --border:rgba(148,163,184,.2); }
+body[data-theme="light"]{ --bg:linear-gradient(135deg,#e0e7ff,#f1f5f9,#fff); --card:#fff; --text:#0f172a; --input:#f1f5f9; --inputText:#0f172a; --border:#cbd5e1; }
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:16px;color:var(--text);transition:.3s}
+.card{background:var(--card);color:var(--text);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:20px;padding:28px;width:100%;max-width:580px;box-shadow:0 20px 60px rgba(0,0,0,.5);max-height:95vh;overflow-y:auto}
+h1{font-size:1.5rem;text-align:center;margin-bottom:6px}.sub{text-align:center;color:#94a3b8;font-size:.85rem;margin-bottom:20px}
+body[data-theme="light"] .sub{color:#64748b}
+.hidden{display:none!important}
+input,textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(148,163,184,.3);background:var(--input);color:var(--inputText);font-size:.95rem;margin-bottom:12px;outline:none}
+input:focus{border-color:#818cf8}
+button{width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font-size:1rem;font-weight:600;cursor:pointer;margin-bottom:10px}
+button.secondary{background:#334155}body[data-theme="light"] button.secondary{background:#e2e8f0;color:#0f172a}button.danger{background:#dc2626}button.success{background:linear-gradient(135deg,#16a34a,#22c55e)}button.small{width:auto;padding:8px 14px;font-size:.85rem;margin:0}
+.btn-row{display:flex;gap:10px}.btn-row button{margin-bottom:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:.85rem;color:#94a3b8;gap:10px;flex-wrap:wrap}
+.badge{padding:4px 12px;border-radius:999px;font-weight:600;font-size:.8rem;color:#fff;background:#6366f1}
+.badge.coin{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#1e1b4b}.badge.clue{background:linear-gradient(135deg,#0ea5e9,#38bdf8);color:#0f172a}
+.badge.role.new{background:#64748b}.badge.role.intermediate{background:#0ea5e9;color:#0f172a}.badge.role.pro{background:#22c55e;color:#0f172a}.badge.role.king{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#1e1b4b}.badge.role.admin{background:#dc2626}.badge.role.superadmin{background:#a855f7}.badge.role.owner{background:linear-gradient(135deg,#ec4899,#f59e0b)}
+.question-box{background:var(--input);border:1px solid rgba(148,163,184,.25);border-radius:14px;padding:20px;margin-bottom:14px;font-size:1.05rem;line-height:1.6;min-height:100px}
+.feedback{text-align:center;font-weight:600;margin:10px 0;min-height:24px}.feedback.ok{color:#4ade80}.feedback.no{color:#f87171}
+.progress{height:8px;background:#1e293b;border-radius:999px;overflow:hidden;margin-bottom:16px}.progress>div{height:100%;background:linear-gradient(90deg,#6366f1,#a855f7);transition:.4s}
+.admin-item{background:var(--input);border:1px solid rgba(148,163,184,.2);border-radius:10px;padding:12px;margin-bottom:8px;font-size:.85rem}
+.admin-list{max-height:340px;overflow-y:auto;margin-bottom:14px}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}.tabs button{margin:0;padding:10px;font-size:.75rem;background:#1e293b;flex:1;min-width:70px}.tabs button.active{background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+.link{text-align:center;font-size:.85rem;color:#818cf8;cursor:pointer;margin-top:8px}
+.coin-row{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap}.coin-row input{margin:0;padding:6px 8px;font-size:.8rem;width:110px}.coin-row button{margin:0;padding:6px 10px;font-size:.75rem;width:auto}
+.welcome{text-align:center;font-size:.9rem;color:#94a3b8;margin-bottom:12px}.world-title{text-align:center;font-size:.85rem;color:#a5b4fc;margin-bottom:6px;font-weight:600;letter-spacing:1px}
+.world-list{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow-y:auto;margin-bottom:14px}
+.world-item{background:var(--input);border:1px solid rgba(148,163,184,.2);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}.world-item.locked{opacity:.45;cursor:not-allowed}
+.lobby-btn{padding:20px;border-radius:16px;text-align:center;cursor:pointer;border:1px solid rgba(148,163,184,.25);background:var(--input);margin-bottom:12px}.lobby-btn:hover{border-color:#818cf8;transform:translateY(-2px)}.lobby-btn .icon{font-size:2rem}.lobby-btn .title{font-size:1.05rem;font-weight:600}.lobby-btn .desc{font-size:.8rem;color:#94a3b8}
+.shop-item{background:var(--input);border:1px solid rgba(148,163,184,.2);border-radius:14px;padding:16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}.shop-item button{width:auto;padding:10px 16px;margin:0;font-size:.85rem}
+.clue-line{background:#1e293b;border-left:3px solid #38bdf8;border-radius:8px;padding:8px 12px;margin-bottom:6px;font-size:.85rem;color:#7dd3fc}
+.profile-card{text-align:center;background:var(--input);border:1px solid rgba(148,163,184,.25);border-radius:16px;padding:20px;margin-bottom:14px}
+.avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#ec4899);display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;margin:0 auto 10px}
+.profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.stat{background:#1e293b;border-radius:12px;padding:10px}.stat b{font-size:1.1rem}.stat span{font-size:.75rem;color:#94a3b8;display:block}
+.lb-item{display:flex;justify-content:space-between;align-items:center;background:var(--input);border:1px solid rgba(148,163,184,.2);border-radius:12px;padding:12px;margin-bottom:8px}.lb-item.me{border-color:#f59e0b;background:#1e1b4b}
+.pass-wrap{position:relative}.pass-wrap button{position:absolute;right:8px;top:8px;width:auto;padding:6px 10px;font-size:.75rem;margin:0;background:#334155}
+.security-note{background:#1e293b;border-left:3px solid #f59e0b;border-radius:8px;padding:10px;font-size:.8rem;color:#fbbf24;margin-bottom:14px}
+#loadingOverlay{position:fixed;inset:0;background:rgba(15,23,42,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:9999;text-align:center;padding:20px}
+#loadingOverlay.hidden{display:none!important}
+.spinner{width:56px;height:56px;border:5px solid #1e293b;border-top:5px solid #818cf8;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#loadingText{color:#94a3b8;font-size:.9rem}
+#loadingBarWrap{width:220px;height:8px;background:#1e293b;border-radius:999px;overflow:hidden}
+#loadingBar{height:100%;width:0%;background:linear-gradient(90deg,#6366f1,#ec4899);transition:.3s}
+</style>
+</head>
+<body data-theme="dark">
+<button onclick="gantiMode()" style="position:fixed;top:12px;right:12px;width:45px;height:45px;border-radius:50%;background:#f59e0b;font-size:1.2rem;z-index:9998;padding:0;border:none;cursor:pointer">🌓</button>
+<div class="card">
+<div id="menuView">
+<h1>🧩 Teka-Teki 110 Level</h1><p class="sub">Login dulu, taklukkan 11 dunia!</p>
+<div class="security-note">🔒 Password ter-hash SHA-256. Password owner TIDAK tersimpan di kode.</div>
+<button onclick="showUserLogin()">🎮 Login Pemain</button>
+<div class="link" onclick="showRegister()">Belum punya akun? Daftar</div>
+<div class="link" onclick="showLeaderboard(true)">🏆 Lihat Leaderboard</div>
+</div>
+<div id="userLoginView" class="hidden">
+<h1>🎮 Login</h1><p class="sub">Nama 3-20 karakter, tanpa spasi</p>
+<input id="loginName" placeholder="Nama (tanpa spasi)" autocomplete="off">
+<div class="pass-wrap"><input id="loginPass" type="password" placeholder="Password (min 6 karakter)"><button type="button" onclick="togglePass('loginPass',this)">Lihat</button></div>
+<button onclick="doUserLogin()">Masuk</button>
+<div class="link" onclick="showForgot()">Lupa Password? Reset di sini</div>
+<button class="secondary" onclick="showMenu()">← Kembali</button>
+<div class="feedback" id="userLoginMsg"></div>
+</div>
+<div id="registerView" class="hidden">
+<h1>📝 Daftar Akun</h1><p class="sub">Akun baru otomatis role: new</p>
+<input id="regName" placeholder="Nama (3-20, tanpa spasi)" autocomplete="off">
+<div class="pass-wrap"><input id="regPass" type="password" placeholder="Password (min 6 karakter)"><button type="button" onclick="togglePass('regPass',this)">Lihat</button></div>
+<input id="regSecurity" placeholder="Pertanyaan keamanan: Nama hewan peliharaanmu?" autocomplete="off">
+<p style="font-size:.75rem;color:#94a3b8;margin-bottom:12px">* Jawaban ini dipakai buat reset password kalau lupa. Inget-inget ya!</p>
+<button onclick="doRegister()">Daftar</button>
+<button class="secondary" onclick="showMenu()">← Kembali</button>
+<div class="feedback" id="regMsg"></div>
+</div>
+<div id="forgotView" class="hidden">
+<h1>🔑 Reset Password</h1><p class="sub">Jawab pertanyaan keamananmu</p>
+<input id="forgotName" placeholder="Nama akun" autocomplete="off">
+<input id="forgotSecurity" placeholder="Jawaban keamanan (hewan peliharaan)" autocomplete="off">
+<div class="pass-wrap"><input id="forgotNewPass" type="password" placeholder="Password baru (min 6)"><button type="button" onclick="togglePass('forgotNewPass',this)">Lihat</button></div>
+<button onclick="doForgot()">Reset Password</button>
+<button class="secondary" onclick="showMenu()">← Kembali</button>
+<div class="feedback" id="forgotMsg"></div>
+</div>
+<div id="leaderboardView" class="hidden">
+<div class="topbar"><span>🏆 Leaderboard</span><button class="small secondary" onclick="backFromLeaderboard()">← Kembali</button></div>
+<h1>🏆 Top 10 Pemain</h1><p class="sub">Urut berdasarkan skor, lalu level</p>
+<div id="leaderboardList"></div>
+</div>
+<div id="lobbyView" class="hidden">
+<div class="topbar"><span>👋 <b id="lobbyUser"></b></span><span><span class="badge role new" id="lobbyRole">new</span><span class="badge coin" id="lobbyCoin">🪙 0</span><span class="badge clue" id="lobbyClue">💡 0</span></span></div>
+<h1>🏠 Lobby</h1><p class="sub">Pilih aktivitasmu</p>
+<div id="dailyBox" style="background:#1e1b4b;border:1px solid #f59e0b;border-radius:14px;padding:14px;text-align:center;margin-bottom:12px">
+<div style="font-size:1.2rem">🎁 Daily Reward</div>
+<div id="dailyText" style="font-size:.85rem;color:#fbbf24;margin:6px 0">-</div>
+<button id="dailyBtn" class="success" onclick="claimDaily()">Klaim Hadiah</button>
+</div>
+<div class="lobby-btn" onclick="showWorldMap()"><div class="icon">🎮</div><div class="title">Main</div><div class="desc">Pilih dunia & mulai teka-teki</div></div>
+<div class="lobby-btn" onclick="showShop()"><div class="icon">🛒</div><div class="title">Shop</div><div class="desc">Beli clue pakai coin</div></div>
+<div class="lobby-btn" onclick="showRoleView()"><div class="icon">🎭</div><div class="title">Role Saya</div><div class="desc">Tukar coin sampe king. Admin+ tidak bisa dibeli</div></div>
+<div class="lobby-btn" onclick="showProfile()"><div class="icon">👤</div><div class="title">Profile</div><div class="desc">Lihat statistik & rank kamu</div></div>
+<div class="lobby-btn" onclick="showLeaderboard(false)"><div class="icon">🏆</div><div class="title">Leaderboard</div><div class="desc">Top 10 pemain terbaik</div></div>
+<div class="lobby-btn" onclick="gantiMode()"><div class="icon">🌓</div><div class="title">Mode Hitam / Putih</div><div class="desc">Ganti tema terang / gelap</div></div>
+<button class="secondary" onclick="logoutUser()">← Logout</button>
+</div>
+<div id="profileView" class="hidden">
+<div class="topbar"><span>👤 Profile</span><button class="small secondary" onclick="showLobby()">← Lobby</button></div>
+<div class="profile-card">
+<div class="avatar" id="profileAvatar">?</div>
+<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:10px">
+<button class="small" onclick="changeAvatar('😎')">😎</button>
+<button class="small" onclick="changeAvatar('🔥')">🔥</button>
+<button class="small" onclick="changeAvatar('👑')">👑</button>
+<button class="small" onclick="changeAvatar('🐱')">🐱</button>
+<button class="small" onclick="changeAvatar('🤖')">🤖</button>
+<button class="small" onclick="changeAvatar('👾')">👾</button>
+<button class="small" onclick="changeAvatar('🦁')">🦁</button>
+<button class="small" onclick="changeAvatar('🍕')">🍕</button>
+</div>
+<h2 id="profileName">-</h2>
+<span class="badge role new" id="profileRole">new</span>
+<div class="profile-stats">
+<div class="stat"><b id="profileLevel">1</b><span>Level</span></div>
+<div class="stat"><b id="profileScore">0</b><span>Skor</span></div>
+<div class="stat"><b id="profileCoin">0</b><span>Coin 🪙</span></div>
+<div class="stat"><b id="profileClue">0</b><span>Clue 💡</span></div>
+</div>
+<p style="margin-top:12px;color:#94a3b8;font-size:.85rem">Rank Leaderboard: <b id="profileRank" style="color:#fbbf24">-</b></p>
+<p style="color:#94a3b8;font-size:.8rem;margin-top:4px" id="profileJoined">-</p>
+</div>
+<input id="profileNewPass" type="password" placeholder="Password baru (kosongkan jika tidak ganti)">
+<button onclick="changePassword()">🔒 Ganti Password</button>
+<div class="feedback" id="profileMsg"></div>
+</div>
+<div id="shopView" class="hidden">
+<div class="topbar"><span>🛒 Shop</span><button class="small secondary" onclick="showLobby()">← Lobby</button></div>
+<h1>🛒 Toko</h1><p class="sub">Hanya jual clue. Role admin+ tidak dijual.</p>
+<div class="topbar" style="justify-content:center;gap:16px"><span class="badge coin" id="shopCoin">🪙 0</span><span class="badge clue" id="shopClue">💡 0</span></div>
+<div id="shopList"></div><div class="feedback" id="shopMsg"></div>
+</div>
+<div id="roleView" class="hidden">
+<div class="topbar"><span>🎭 Role Saya</span><button class="small secondary" onclick="showLobby()">← Lobby</button></div>
+<h1>🎭 Role</h1><p class="sub">new → intermediate → pro → king → admin → super admin → owner<br>Hanya sampai king yang bisa dibeli.</p>
+<div class="topbar" style="justify-content:center;gap:16px"><span class="badge role new" id="roleCurrent">new</span><span class="badge coin" id="roleCoin">🪙 0</span></div>
+<div id="roleList"></div><div class="feedback" id="roleMsg"></div>
+</div>
+<div id="worldMapView" class="hidden">
+<div class="topbar"><span>🗺️ Peta Dunia</span><button class="small secondary" onclick="showLobby()">← Lobby</button></div>
+<div class="topbar"><span>👋 <b id="mapUser"></b></span><span><span class="badge role new" id="mapRole">new</span><span class="badge coin" id="mapCoin">🪙 0</span><span class="badge clue" id="mapClue">💡 0</span></span></div>
+<h1>🗺️ Pilih Dunia</h1><p class="sub">110 level, 11 dunia</p>
+<div class="world-list" id="worldList"></div>
+</div>
+<div id="adminView" class="hidden">
+<div class="topbar"><span>🔐 Panel Admin</span><button class="small secondary" onclick="showMenu()">Keluar</button></div>
+<p class="sub" id="adminWho"></p>
+<div class="tabs">
+<button id="tabList" class="active" onclick="switchTab('list')">📋 Soal</button>
+<button id="tabAdd" onclick="switchTab('add')">➕ Soal</button>
+<button id="tabUsers" onclick="switchTab('users')">👥 Pemain</button>
+<button id="tabCreate" onclick="switchTab('create')">🆕 Buat Akun</button>
+</div>
+<div id="listTab"><div class="admin-list" id="adminList"></div><button class="danger" onclick="resetSoal()">🗑️ Reset ke Soal Default</button></div>
+<div id="addTab" class="hidden"><input id="newLevel" type="number" min="1" max="110" placeholder="Level (1-110)"><textarea id="newQuestion" rows="2" placeholder="Teks teka-teki..."></textarea><input id="newAnswer" placeholder="Jawaban benar"><input id="newHint" placeholder="Petunjuk (pisah | )"><button onclick="addSoal()">Simpan Soal</button><div class="feedback" id="addMsg"></div></div>
+<div id="usersTab" class="hidden"><div class="admin-list" id="usersList"></div></div>
+<div id="createTab" class="hidden">
+<div id="createLocked" class="security-note hidden">⛔ Hanya super admin & owner yang bisa buat akun.</div>
+<div id="createForm">
+<input id="createName" placeholder="Nama akun" autocomplete="off">
+<input id="createPass" placeholder="Password" autocomplete="off">
+<select id="createRole"><option value="new">new</option><option value="intermediate">intermediate</option><option value="pro">pro</option><option value="king">king</option><option value="admin">admin</option><option value="super admin">super admin</option><option value="owner">owner</option></select>
+<input id="createCoin" type="number" min="0" placeholder="Coin awal (default 0)">
+<button onclick="adminCreateUser()">Buat Akun</button>
+</div><div class="feedback" id="createMsg"></div>
+</div>
+</div>
+<div id="gameView" class="hidden">
+<div class="welcome" id="welcomeText"></div>
+<button class="small secondary" id="backsoundBtn" onclick="toggleBacksound()" style="margin-bottom:12px">🎵 Backsound ON</button>
+<div class="world-title" id="worldTitle"></div>
+<div class="topbar"><span>Level <b id="lvlNow">1</b> / 110</span><span><span class="badge role new" id="gameRole">new</span><span class="badge coin" id="coinBadge">🪙 0</span><span class="badge clue" id="clueBadge">💡 0</span></span></div>
+<div class="progress"><div id="progBar" style="width:1%"></div></div>
+<div class="question-box" id="questionText">...</div><div id="clueHints"></div>
+<input id="answerInput" placeholder="Ketik jawabanmu..." autocomplete="off"><div class="feedback" id="gameMsg"></div>
+<div class="btn-row"><button onclick="submitAnswer()">✅ Jawab</button><button class="secondary" onclick="useClue()">💡 Pakai Clue</button></div>
+<div class="btn-row" style="margin-top:10px"><button class="secondary" onclick="skipLevel()">⏭️ Skip (30 🪙)</button></div>
+<button class="secondary" style="margin-top:10px" onclick="showWorldMap()">← Peta Dunia</button>
+</div>
+</div>
+<div id="loadingOverlay" class="hidden">
+<div class="spinner"></div>
+<h2 style="font-size:1.1rem">⏳ Loading...</h2>
+<div id="loadingText">Menyiapkan game...</div>
+<div id="loadingBarWrap"><div id="loadingBar"></div></div>
+<div id="loadingPercent" style="font-size:.85rem;color:#a5b4fc">0%</div>
+</div>
+
+<!-- CHEAT OWNER - INVIS DI ORANG LAIN -->
+<button id="ownerCheatBtn" class="hidden" onclick="toggleCheat()" style="position:fixed;bottom:20px;right:20px;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#ec4899,#f59e0b);font-size:1.5rem;z-index:9999;border:none;cursor:pointer">🗿</button>
+<div id="cheatBox" class="hidden" style="position:fixed;bottom:90px;right:20px;width:300px;max-height:400px;background:#0f172a;color:#fff;border:2px solid #ec4899;border-radius:16px;padding:16px;z-index:9999;overflow-y:auto">
+<h3 style="text-align:center;margin-bottom:10px">🗿 CHEAT OWNER</h3>
+<input id="cheatSearch" type="number" placeholder="Nomor 1-110..." oninput="cariCheat()" style="background:#1e293b;color:#fff">
+<div id="cheatResult"></div><button class="secondary" onclick="toggleCheat()">Tutup</button>
+</div>
+
+<!-- CHAT GLOBAL 0,5 DETIK -->
+<button onclick="toggleChatG()" style="position:fixed;bottom:20px;left:20px;width:60px;height:60px;border-radius:50%;background:#22c55e;font-size:1.5rem;z-index:9999;border:none;cursor:pointer">💬</button>
+<div id="chatG" class="hidden" style="position:fixed;bottom:90px;left:20px;width:320px;max-width:92vw;height:420px;background:#0f172a;color:#fff;border:2px solid #22c55e;border-radius:16px;z-index:9999;display:flex;flex-direction:column;overflow:hidden">
+<div style="padding:12px;background:#16a34a;font-weight:800;display:flex;justify-content:space-between">💬 CHAT GLOBAL <span onclick="toggleChatG()" style="cursor:pointer">✕</span></div>
+<div id="chatGList" style="flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;font-size:.9rem"></div>
+<div style="display:flex;gap:6px;padding:8px;background:#1e293b"><input id="chatGInput" placeholder="Ketik chat..." maxlength="100" style="flex:1;margin:0;background:#0f172a;color:#fff" onkeydown="if(event.key==='Enter') kirimChatG()"><button onclick="kirimChatG()" style="width:auto;padding:10px 14px;background:#22c55e">Kirim</button></div>
+</div>
+
+<script>
+// ===== MAINTENANCE - GANTI JADI true KALO MAU MAINTENANCE =====
+const MAINTENANCE_MODE = false;
+if(MAINTENANCE_MODE){ document.body.innerHTML=`<div style="min-height:100vh;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;font-family:sans-serif"><div style="font-size:5rem">🛠️</div><h1>MAAF MAINTENANCE</h1><p style="color:#aaa">SEDANG UPDATE, TUNGGU NANTI/ESOK</p><button onclick="location.reload()" style="margin-top:20px;padding:12px 24px;border-radius:99px;background:#fff;color:#000;font-weight:800;border:none">Coba Lagi</button></div>`; throw new Error('maintenance'); }
+
+// ===== MODE HITAM / PUTIH =====
+function gantiMode(){ const s=document.body.getAttribute('data-theme')==='light'?'dark':'light'; document.body.setAttribute('data-theme',s); localStorage.setItem('teka_theme_v4',s); }
+document.body.setAttribute('data-theme', localStorage.getItem('teka_theme_v4')||'dark');
+
+const RAW=[
+[1,"Aku punya kota tapi tanpa rumah, punya gunung tapi tanpa batu, punya air tapi tanpa ikan. Siapakah aku?","peta","Biasanya ada di buku atau layar.|Bisa dilihat untuk cari arah.|Gambar wilayah."],
+[2,"Semakin banyak kamu ambil, semakin besar aku. Siapakah aku?","lubang","Ada di tanah.|Bisa dibuat dengan menggali.|Tempat yang dalam dan kosong."],
+[3,"Aku punya kepala dan ekor, tapi tidak punya badan. Siapakah aku?","koin","Uang logam.|Biasanya bulat dan pipih.|Ada angka dan gambar."],
+[4,"Aku bisa patah tanpa disentuh. Siapakah aku?","janji","Sering diucapkan.|Kata-kata yang harus ditepati.|Bisa rusak kalau tidak ditepati."],
+[5,"Aku selalu di depanmu, tapi tak bisa kau lihat. Siapakah aku?","masa depan","Tentang waktu.|Belum terjadi.|Yang akan datang."],
+[6,"Aku punya banyak gigi tapi tak bisa menggigit. Siapakah aku?","sisir","Untuk merapikan rambut.|Ada di kamar mandi.|Bentuknya memanjang dengan gigi-gigi."],
+[7,"Aku basah saat mengeringkan. Siapakah aku?","handuk","Ada di kamar mandi.|Dipakai setelah mandi.|Bisa menyerap air."],
+[8,"Aku dipegang tanpa disentuh, dilihat tanpa mata. Siapakah aku?","mimpi","Terjadi saat tidur.|Bisa indah atau buruk.|Tidak nyata."],
+[9,"Aku berjalan tanpa kaki, mengalir tanpa mulut. Siapakah aku?","air","Ada di sungai.|Benda cair.|Bisa diminum."],
+[10,"Aku punya mata tapi tak bisa melihat. Siapakah aku?","jarum","Untuk menjahit.|Ada lubang kecil di ujungnya.|Tajam."],
+[11,"Aku semakin kecil semakin tinggi. Siapakah aku?","lilin","Menyala.|Bisa meleleh.|Ada sumbu."],
+[12,"Aku tak bisa dilihat, tapi memenuhi ruangan. Siapakah aku?","udara","Kita hirup.|Tidak terlihat.|Ada di mana-mana."],
+[13,"Aku punya wajah tapi tak punya mata, punya tangan tapi tak bisa memegang. Siapakah aku?","jam","Ada di dinding.|Bisa menunjukkan waktu.|Punya jarum."],
+[14,"Aku dibeli untuk dimakan tapi tak pernah dimakan. Siapakah aku?","piring","Untuk menyajikan makanan.|Biasanya bulat.|Ada di meja makan."],
+[15,"Aku semakin banyak kamu buang, semakin besar aku. Siapakah aku?","tumpukan sampah","Berkaitan dengan kotoran.|Ada di tempat pembuangan.|Bau."],
+[16,"Aku bisa terbang tanpa sayap, menangis tanpa mata. Siapakah aku?","awan","Di langit.|Bisa berubah bentuk.|Bisa menurunkan hujan."],
+[17,"Aku punya leher tanpa kepala. Siapakah aku?","botol","Untuk minum.|Biasanya terbuat dari plastik atau kaca.|Bisa ditutup."],
+[18,"Aku adalah kunci tanpa gembok. Siapakah aku?","solusi","Jawaban dari masalah.|Bisa dicari.|Membuat masalah selesai."],
+[19,"Aku punya banyak kunci tapi tak ada gembok. Siapakah aku?","piano","Alat musik.|Ada tuts hitam dan putih.|Bisa dimainkan."],
+[20,"Aku punya kaki tapi tak bisa berjalan. Siapakah aku?","meja","Ada di ruang makan.|Biasanya ada di rumah.|Bisa ditaruh barang."],
+[21,"Aku dianggap bodoh saat diam, tapi bijak saat berbicara. Siapakah aku?","manusia","Makhluk hidup.|Bisa berpikir.|Punya akal."],
+[22,"Semakin kau ambil, semakin banyak yang tertinggal. Siapakah aku?","langkah kaki","Jejak.|Berkaitan dengan berjalan.|Semakin banyak di belakang."],
+[23,"Aku punya cabang tapi tak berdaun. Siapakah aku?","pohon keluarga","Silsilah.|Berkaitan dengan keluarga.|Ada garis keturunan."],
+[24,"Aku bisa menghancurkan segalanya, tapi tak bisa disentuh. Siapakah aku?","waktu","Tak terlihat.|Tidak bisa kembali.|Bisa membuat tua."],
+[25,"Aku berbicara tanpa mulut, mendengar tanpa telinga. Siapakah aku?","gaung","Suara pantulan.|Biasanya di gua atau ruang kosong.|Bisa bergema."],
+[26,"Aku punya banyak lantai tapi tak punya ruangan. Siapakah aku?","tangga","Untuk naik.|Ada di gedung.|Bisa dinaiki."],
+[27,"Aku bisa dipakai berkali-kali tapi cepat habis. Siapakah aku?","sabun","Untuk mandi.|Bisa berbusa.|Ada di kamar mandi."],
+[28,"Aku adalah awal dari segalanya dan akhir dari waktu. Siapakah aku?","huruf a","Huruf pertama.|Ada di awal abjad.|Ada di kata 'ada'."],
+[29,"Aku adalah putra dari ayahmu, tapi bukan saudaramu. Siapakah aku?","diri kamu sendiri","Cermin.|Lihat ke cermin.|Kamu sendiri."],
+[30,"Aku punya 4 kaki di pagi, 2 di siang, 3 di sore. Siapakah aku?","manusia","Teka-teki Sphinx.|Makhluk hidup.|Bisa berjalan."],
+[31,"Aku selalu datang tapi tak pernah tiba. Siapakah aku?","besok","Hari esok.|Tidak pernah datang.|Selalu di depan."],
+[32,"Aku bisa kau pecahkan tanpa menyentuh. Siapakah aku?","kesunyian","Suara.|Tidak ada bunyi.|Bisa dipecah dengan suara."],
+[33,"Aku ada di tengah laut, tapi tak pernah basah. Siapakah aku?","huruf t","Lihat kata LAUT.|Huruf di tengah.|Bukan benda."],
+[34,"Aku punya 3 huruf, dimulai dengan A, diakhiri dengan A. Siapakah aku?","apa","Kata tanya.|Bisa dipakai bertanya.|3 huruf."],
+[35,"Aku adalah angka. Kalau dikali 2 jadi 6, kalau ditambah 2 jadi 5. Siapakah aku?","3","Matematika.|Antara 2 dan 4.|Bilangan ganjil."],
+[36,"Aku adalah angka. Aku ganjil, lebih dari 10, kurang dari 12. Siapakah aku?","11","Ganjil.|Di antara 10 dan 12.|Sebelas."],
+[37,"Aku adalah angka. Aku genap, kelipatan 5, kurang dari 20. Siapakah aku?","10","Lima kali dua.|Genap.|Kurang dari 20."],
+[38,"Aku adalah angka. Aku bilangan prima, lebih dari 20, kurang dari 25. Siapakah aku?","23","Prima setelah 19.|Dua puluh tiga.|Ganjil."],
+[39,"Aku adalah angka. Aku kelipatan 3 dan 4, kurang dari 20. Siapakah aku?","12","KPK 3 dan 4.|Antara 10 dan 15.|Genap."],
+[40,"Aku adalah angka. Aku kuadrat dari 7. Siapakah aku?","49","7 x 7.|Hampir 50.|Bilangan ganjil."],
+[41,"Aku adalah angka. Aku hasil dari 100 dibagi 4. Siapakah aku?","25","Seperempat.|Seperempat dari 100.|Antara 20 dan 30."],
+[42,"Aku adalah angka. Aku hasil dari 15 dibagi 3. Siapakah aku?","5","Lima belas bagi tiga.|Lima.|Ganjil."],
+[43,"Aku adalah angka. Aku adalah 20% dari 50. Siapakah aku?","10","Persen.|Seperlima dari 50.|Genap."],
+[44,"Aku adalah angka. Aku adalah 3 bilangan prima pertama dijumlahkan. Siapakah aku?","10","2+3+5.|Bilangan genap.|Dua digit."],
+[45,"Aku adalah angka. Aku bilangan genap terbesar di bawah 10. Siapakah aku?","8","Genap.|Di bawah 9.|Lebih dari 6."],
+[46,"Aku punya 2 roda, tak punya mesin. Siapakah aku?","sepeda","Dikayuh.|Tidak pakai bahan bakar.|Bisa dinaiki."],
+[47,"Aku punya sayap tapi tak bisa terbang. Siapakah aku?","kipas angin","Ada di ruangan.|Bikin angin.|Bentuknya baling-baling."],
+[48,"Aku bisa dingin dan panas, tapi tak punya suhu. Siapakah aku?","warna","Biru dan merah.|Bisa dilihat mata.|Ada di pelangi."],
+[49,"Aku punya 12 wajah, tapi satu tubuh. Siapakah aku?","jam","Angka 1-12.|Menunjukkan waktu.|Ada jarum."],
+[50,"Aku punya 5 jari tapi tak punya tulang. Siapakah aku?","sarung tangan","Untuk tangan.|Dipakai di tangan.|Biasanya hangat."],
+[51,"Aku selalu di belakangmu tapi tak bisa kau lihat. Siapakah aku?","masa lalu","Tentang waktu.|Sudah terjadi.|Tidak bisa kembali."],
+[52,"Aku punya banyak daun tapi tak berdaun. Siapakah aku?","buku","Untuk dibaca.|Ada halaman.|Bisa tebal."],
+[53,"Aku bisa dipakai berulang, tapi tak bisa dicuci. Siapakah aku?","kata sandi","Rahasia.|Untuk masuk akun.|Kombinasi huruf."],
+[54,"Aku punya banyak kunci tapi tak bisa membuka. Siapakah aku?","peta","Legenda.|Ada simbol.|Gambar wilayah."],
+[55,"Aku adalah tempat di mana hari kemarin bertemu hari esok. Siapakah aku?","hari ini","Sekarang.|Sedang berlangsung.|Bukan kemarin atau besok."],
+[56,"Aku adalah sesuatu yang kau berikan tapi tetap kau miliki. Siapakah aku?","ilmu","Pengetahuan.|Bisa dibagi.|Tidak berkurang saat diberi."],
+[57,"Aku semakin besar semakin tak terlihat. Siapakah aku?","kegelapan","Malam.|Tidak ada cahaya.|Hitam."],
+[58,"Aku bisa naik tanpa kaki, turun tanpa sayap. Siapakah aku?","asap","Dari api.|Naik ke atas.|Tidak terlihat jelas."],
+[59,"Aku punya banyak mulut tapi tak berbicara. Siapakah aku?","sungai","Banyak anak sungai.|Ada air.|Mengalir."],
+[60,"Aku tak bisa dilihat tapi bisa kau dengar. Siapakah aku?","suara","Dari mulut.|Bisa didengar.|Tidak terlihat."],
+[61,"Aku punya banyak warna tapi tak bisa disentuh. Siapakah aku?","pelangi","Di langit setelah hujan.|Ada merah kuning hijau.|Tidak bisa dipegang."],
+[62,"Aku adalah sesuatu yang bisa kau pegang tapi tak bisa kau lihat. Siapakah aku?","napas","Hirupan.|Keluar dari hidung.|Tidak terlihat."],
+[63,"Aku adalah sesuatu yang kau buang saat kau tahu. Siapakah aku?","jawaban salah","Kesalahan.|Salah.|Tidak benar."],
+[64,"Aku punya banyak jendela tapi tak punya pintu. Siapakah aku?","layar komputer","Ada di desktop.|Bisa dibuka banyak.|Ada di monitor."],
+[65,"Aku bisa berubah warna, tapi tak punya wajah. Siapakah aku?","lampu lalu lintas","Di jalan.|Merah kuning hijau.|Mengatur kendaraan."],
+[66,"Aku punya 1000 kaki tapi tak bisa berjalan. Siapakah aku?","sapu","Untuk menyapu.|Banyak helai.|Ada di rumah."],
+[67,"Aku adalah sesuatu yang kau cari tapi tak pernah kau temukan. Siapakah aku?","kunci yang hilang","Sering hilang.|Kecil.|Bisa membuka pintu."],
+[68,"Aku punya banyak gigi tapi tak punya mulut. Siapakah aku?","gergaji","Untuk memotong.|Tajam.|Ada gigi-gigi."],
+[69,"Aku adalah sesuatu yang kau lihat setiap hari tapi tak pernah kau sadari. Siapakah aku?","bayangan","Di lantai.|Mengikuti kita.|Tergantung cahaya."],
+[70,"Aku punya banyak lengan tapi tak bisa memeluk. Siapakah aku?","gurita","Hewan laut.|Punya banyak tentakel.|Bisa berubah warna."],
+[71,"Aku bisa kau temukan di pantai, tapi tak bisa kau bawa pulang. Siapakah aku?","ombak","Air laut.|Datang dan pergi.|Bisa besar."],
+[72,"Aku adalah sesuatu yang kau berikan pada orang lain tapi tetap kau miliki. Siapakah aku?","senyum","Ekspresi.|Bisa bikin orang senang.|Di wajah."],
+[73,"Aku punya banyak kunci tapi tak ada pintu. Siapakah aku?","keyboard","Untuk mengetik.|Ada banyak tombol.|Di komputer."],
+[74,"Aku punya banyak wajah tapi tak punya tubuh. Siapakah aku?","kartu remi","52 kartu.|Ada raja dan ratu.|Untuk bermain."],
+[75,"Aku adalah sesuatu yang kau buka tapi tak bisa kau tutup. Siapakah aku?","rahasia","Bocor.|Tidak boleh diketahui orang.|Bisa terbongkar."],
+[76,"Aku bisa kau dengar tapi tak bisa kau lihat, aku bisa kau rasakan tapi tak bisa kau sentuh. Siapakah aku?","angin","Udara bergerak.|Bisa sepoi-sepoi.|Tak terlihat."],
+[77,"Aku punya banyak kunci tapi tak bisa membuka pintu. Siapakah aku?","kunci jawaban","Untuk ujian.|Ada di buku.|Bisa dicari."],
+[78,"Aku adalah sesuatu yang kau tanam tapi tak pernah tumbuh. Siapakah aku?","uang","Investasi.|Bisa ditabung.|Untuk beli barang."],
+[79,"Aku punya banyak mata tapi tak bisa melihat. Siapakah aku?","kentang","Makanan.|Bisa digoreng.|Ada bintik-bintik."],
+[80,"Aku adalah sesuatu yang kau pukul tapi tak sakit. Siapakah aku?","drum","Alat musik.|Dipukul.|Bunyinya keras."],
+[81,"Aku punya banyak tangan tapi tak bisa memegang. Siapakah aku?","jam dinding","Jarum jam.|Ada di dinding.|Menunjukkan waktu."],
+[82,"Aku adalah sesuatu yang kau tulis tapi tak bisa kau baca. Siapakah aku?","kode rahasia","Sandi.|Untuk keamanan.|Kombinasi huruf/angka."],
+[83,"Aku punya banyak kaki tapi tak bisa berjalan. Siapakah aku?","lipan","Hewan.|Banyak kaki.|Bisa berbisa."],
+[84,"Aku adalah sesuatu yang kau cari tapi selalu ada di depanmu. Siapakah aku?","hidung","Di wajah.|Untuk mencium.|Ada di tengah wajah."],
+[85,"Aku punya banyak warna tapi tak bisa kau lihat. Siapakah aku?","gas","Tak terlihat.|Ada di udara.|Bisa berwarna."],
+[86,"Aku adalah sesuatu yang kau buang tapi kau butuhkan. Siapakah aku?","sampah","Daur ulang.|Kotor.|Bisa diolah lagi."],
+[87,"Aku punya banyak kunci tapi tak bisa kau pegang. Siapakah aku?","nada","Musik.|Bisa didengar.|Ada di lagu."],
+[88,"Aku adalah sesuatu yang kau lihat di cermin tapi bukan dirimu. Siapakah aku?","pantulan","Refleksi.|Di cermin.|Sama tapi terbalik."],
+[89,"Aku punya banyak kepala tapi tak punya otak. Siapakah aku?","korek api","Untuk menyalakan api.|Ada kepala.|Kecil dan panjang."],
+[90,"Aku adalah sesuatu yang kau berikan tapi tak pernah kau terima kembali. Siapakah aku?","waktu","Tak kembali.|Terus berjalan.|Tidak bisa diulang."],
+[91,"Aku bisa kau dengar tapi tak bisa kau pegang, aku datang saat kau sedih dan pergi saat kau tertawa. Siapakah aku?","isak tangis","Suara sedih.|Keluar saat menangis.|Bisa didengar."],
+[92,"Aku adalah sesuatu yang kau pegang tapi tak bisa kau sentuh. Siapakah aku?","janji","Kata-kata.|Harus ditepati.|Bisa dipegang."],
+[93,"Aku punya banyak lantai tapi tak punya atap. Siapakah aku?","gedung","Bangunan.|Tinggi.|Ada di kota."],
+[94,"Aku adalah sesuatu yang kau dengar tapi tak bisa kau lihat. Siapakah aku?","gema","Pantulan suara.|Di gua.|Bisa terdengar lagi."],
+[95,"Aku punya banyak jendela tapi tak punya dinding. Siapakah aku?","kacamata","Untuk mata.|Ada dua lensa.|Dipakai di wajah."],
+[96,"Aku adalah sesuatu yang kau bisa pecahkan tanpa menyentuh. Siapakah aku?","rekor","Prestasi.|Bisa dipecahkan.|Tertinggi."],
+[97,"Aku punya banyak kunci tapi tak bisa kau gunakan. Siapakah aku?","peta harta karun","Legenda.|Ada tanda X.|Untuk cari harta."],
+[98,"Aku adalah sesuatu yang kau cari tapi tak pernah kau temukan di tempat yang sama. Siapakah aku?","kebahagiaan","Perasaan.|Bisa datang dan pergi.|Bikin senang."],
+[99,"Aku punya banyak mata tapi tak bisa melihat, banyak telinga tapi tak bisa mendengar. Siapakah aku?","gunung","Alam.|Tinggi.|Bisa meletus."],
+[100,"Aku adalah awal dan akhir dari segalanya. Siapakah aku?","huruf a","Huruf pertama dan terakhir kata 'ada'.|Awal abjad.|Ada di kata 'ada'."],
+[101,"Aku selalu ada di HP kamu, tapi tidak bisa kamu sentuh. Siapakah aku?","sinyal","Buat internet.|Bisa hilang.|Ada di bar atas HP."],
+[102,"Aku punya banyak teman tapi selalu sendirian di malam hari. Siapakah aku?","bulan","Di langit malam.|Bersinar.|Sendirian."],
+[103,"Aku bisa membuatmu tertawa tanpa bicara. Siapakah aku?","meme","Ada di HP.|Gambar lucu.|Sering dishare."],
+[104,"Aku adalah tempat dimana semua teka-teki dimulai. Siapakah aku?","okelahya","Nama web ini.|Ada di Vercel.|Dibuat bhann."],
+[105,"Aku punya 110 level, tapi kamu tetap main. Siapakah aku?","teka-teki","Game ini.|Banyak soal.|Bikin mikir."],
+[106,"Aku jalan terus tapi tidak pernah sampai. Siapakah aku?","waktu","Terus berjalan.|Tidak bisa dihentikan.|Bikin tua."],
+[107,"Aku ada di dompet tapi bukan uang. Siapakah aku?","kartu","KTP / ATM.|Bisa digesek.|Ada di dompet."],
+[108,"Aku bisa terbang tapi tidak punya sayap, aku bisa jatuh tapi tidak sakit. Siapakah aku?","harga","Naik turun.|Bisa jatuh.|Bikin pusing."],
+[109,"Aku punya banyak cerita tapi tidak bisa bicara. Siapakah aku?","buku","Untuk dibaca.|Ada halaman.|Banyak cerita."],
+[110,"Aku adalah akhir dari game ini. Siapakah aku?","tamat","Selesai.|Tidak ada lagi.|Kamu menang."]
+];
+const DEFAULT_SOAL=RAW.map(r=>({level:r[0],q:r[1],a:r[2],h:r[3]}));
+const WORLDS=[{id:1,name:"Desa Teka-Teki",range:[1,10]},{id:2,name:"Hutan Angka",range:[11,20]},{id:3,name:"Gua Logika",range:[21,30]},{id:4,name:"Pantai Misteri",range:[31,40]},{id:5,name:"Kota Kata",range:[41,50]},{id:6,name:"Gunung Simbol",range:[51,60]},{id:7,name:"Lembah Warna",range:[61,70]},{id:8,name:"Menara Waktu",range:[71,80]},{id:9,name:"Langit Bintang",range:[81,90]},{id:10,name:"Istana Terakhir",range:[91,100]},{id:11,name:"Dunia Owner Bhann",range:[101,110]}];
+const SHOP_ITEMS=[{id:'clue1',name:'1 Clue',desc:'+1 clue',price:500,amount:1},{id:'clue5',name:'5 Clue',desc:'+5 clue (hemat!)',price:2000,amount:5},{id:'clue20',name:'20 Clue',desc:'+20 clue (paling hemat!)',price:7000,amount:20}];
+const SKIP_COST=30;
+const ROLES=[{name:'new',price:0,buyable:true},{name:'intermediate',price:300,buyable:true},{name:'pro',price:800,buyable:true},{name:'king',price:2000,buyable:true},{name:'admin',price:0,buyable:false},{name:'super admin',price:0,buyable:false},{name:'owner',price:0,buyable:false}];
+const roleIndex=r=>ROLES.findIndex(x=>x.name===r);
+const roleName=r=>roleIndex(r)>=0?ROLES[roleIndex(r)].name:'new';
+const roleClass=r=>'badge role '+roleName(r).replace(' ','');
+const canManageUsers=()=>{if(!currentUser) return false;const r=roleName(users[currentUser]?.role);return r==='super admin'||r==='owner';};
+const canAccessAdmin=()=>{if(!currentUser) return false;const r=roleName(users[currentUser]?.role);return ['admin','super admin','owner'].includes(r);};
+const OWNER_NAME='bhann';
+// ===== V4 FRESH - GAK ADA MIGRASI, MULAI DARI 0 =====
+const LS_SOAL='teka_soal_v4',LS_USERS='teka_users_v4',LS_CURRENT='teka_current_v4';
+let soal=[],users={},currentUser=null,state={level:1,score:0,clueUsedThisLevel:0},fromLobby=false;
+async function hashPass(p){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(p+'::teka-teki-salt-2026'));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
+function validName(n){return /^[a-zA-Z0-9_]{3,20}$/.test(n);}
+function loadSoal(){const s=localStorage.getItem(LS_SOAL);soal=s?JSON.parse(s):JSON.parse(JSON.stringify(DEFAULT_SOAL));soal.sort((a,b)=>a.level-b.level);}
+function saveSoal(){localStorage.setItem(LS_SOAL,JSON.stringify(soal));}
+function loadUsers(){const s=localStorage.getItem(LS_USERS);users=s?JSON.parse(s):{};}
+function saveUsers(){localStorage.setItem(LS_USERS,JSON.stringify(users));}
+async function ensureOwnerAccount(){
+  if(!users[OWNER_NAME]){
+    let p=prompt('Setup Owner bhann - Buat password baru (min 8 karakter, jangan dibagi ke siapapun):');
+    if(!p||p.length<8){return;}
+    users[OWNER_NAME]={password:await hashPass(p),coin:0,clue:0,level:1,score:0,role:'owner',createdAt:new Date().toLocaleDateString('id-ID'),isSpecialOwner:true,avatar:'👑',security:'bhann'};
+    saveUsers();alert('Owner bhann dibuat. Password sudah di-hash, tidak tersimpan polos.');
+  }else{users[OWNER_NAME].role='owner';saveUsers();}
+}
+function loadCurrent(){const n=localStorage.getItem(LS_CURRENT);if(n&&users[n]){currentUser=n;syncState();}}
+function saveCurrent(){if(currentUser) localStorage.setItem(LS_CURRENT,currentUser);else localStorage.removeItem(LS_CURRENT);}
+function syncState(){if(!currentUser) return;state.level=users[currentUser].level||1;state.score=users[currentUser].score||0;}
+function saveState(){if(!currentUser) return;users[currentUser].level=state.level;users[currentUser].score=state.score;saveUsers();}
+function hideAll(){['menuView','userLoginView','registerView','forgotView','leaderboardView','lobbyView','profileView','shopView','roleView','worldMapView','adminView','gameView'].forEach(id=>document.getElementById(id).classList.add('hidden'));}
+function showMenu(){hideAll();document.getElementById('menuView').classList.remove('hidden');}
+function showUserLogin(){hideAll();document.getElementById('userLoginView').classList.remove('hidden');}
+function showRegister(){hideAll();document.getElementById('registerView').classList.remove('hidden');}
+function showForgot(){hideAll();document.getElementById('forgotView').classList.remove('hidden');}
+function togglePass(id,btn){const el=document.getElementById(id);const show=el.type==='password';el.type=show?'text':'password';btn.textContent=show?'Sembunyi':'Lihat';}
+const loadingAudio=new Audio('loading.mp3');loadingAudio.loop=false;loadingAudio.preload='auto';loadingAudio.volume=0.5;
+function playLoadingSound(){loadingAudio.currentTime=0;loadingAudio.play().catch(()=>{});}
+function stopLoadingSound(){loadingAudio.pause();loadingAudio.currentTime=0;}
+const backsoundAudio=new Audio('backsound.mp3');backsoundAudio.loop=true;backsoundAudio.preload='auto';backsoundAudio.volume=0.5;
+let backsoundMuted=false;
+function playBacksound(){if(backsoundMuted) return;backsoundAudio.play().catch(()=>{});}
+function stopBacksound(){backsoundAudio.pause();backsoundAudio.currentTime=0;}
+function toggleBacksound(){backsoundMuted=!backsoundMuted;if(backsoundMuted){backsoundAudio.pause();document.getElementById('backsoundBtn').textContent='🔇 Backsound OFF';}else{backsoundAudio.play().catch(()=>{});document.getElementById('backsoundBtn').textContent='🎵 Backsound ON';}}
+function showLoading(text,percent){const ov=document.getElementById('loadingOverlay');ov.classList.remove('hidden');if(text) document.getElementById('loadingText').textContent=text;document.getElementById('loadingBar').style.width=percent+'%';document.getElementById('loadingPercent').textContent=percent+'%';}
+function hideLoading(){document.getElementById('loadingOverlay').classList.add('hidden');}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+async function preloadAll(){
+playLoadingSound();
+let durasi=loadingAudio.duration;if(!durasi||isNaN(durasi)||durasi<5){durasi=12;}
+let totalMs=Math.max(12000,durasi*1000);
+showLoading('Memuat 110 soal...',10);loadSoal();await sleep(totalMs*0.25);
+showLoading('Memuat akun pemain...',35);loadUsers();await sleep(totalMs*0.25);
+showLoading('Menyiapkan akun owner bhann...',60);await ensureOwnerAccount();await sleep(totalMs*0.25);
+showLoading('Memuat leaderboard & profile...',85);getLeaderboard();await sleep(totalMs*0.20);
+showLoading('Selesai! Masuk ke lobby...',100);await sleep(600);
+stopLoadingSound();hideLoading();
+}
+async function cekLoginOwner(){
+  if(currentUser!==OWNER_NAME) return;
+  const device=navigator.userAgent.includes('Android')?'HP Android':navigator.userAgent.includes('iPhone')?'iPhone':'Laptop/PC';
+  let ip='Gak ke-detect';
+  try{ const r=await fetch('https://api.ipify.org?format=json'); ip=(await r.json()).ip; }catch(e){}
+  alert(`🔐 LOGIN OWNER!\n📱 Device: ${device}\n🌐 IP Kamu: ${ip}\n🕐 ${new Date().toLocaleString('id-ID')}`);
+}
+async function doUserLogin(){const nama=document.getElementById('loginName').value.trim().toLowerCase();const pass=document.getElementById('loginPass').value;const msg=document.getElementById('userLoginMsg');if(!validName(nama)){msg.textContent='❌ Nama 3-20 karakter, huruf/angka/_ tanpa spasi!';msg.className='feedback no';return;}if(!pass||pass.length<6){msg.textContent='❌ Password min 6 karakter!';msg.className='feedback no';return;}if(!users[nama]){msg.textContent='❌ Akun tidak ditemukan. Daftar dulu!';msg.className='feedback no';return;}const h=await hashPass(pass);if(users[nama].password!==h){msg.textContent='❌ Password salah!';msg.className='feedback no';return;}msg.textContent='✅ Login berhasil! Memuat game...';msg.className='feedback ok';await preloadAll();currentUser=nama;saveCurrent();syncState();showLobby();cekLoginOwner();updateCheatBtn();}
+async function doRegister(){const nama=document.getElementById('regName').value.trim().toLowerCase();const pass=document.getElementById('regPass').value;const sec=document.getElementById('regSecurity').value.trim().toLowerCase();const msg=document.getElementById('regMsg');if(!validName(nama)){msg.textContent='❌ Nama 3-20 karakter, huruf/angka/_ tanpa spasi!';msg.className='feedback no';return;}if(!pass||pass.length<6){msg.textContent='❌ Password min 6 karakter!';msg.className='feedback no';return;}if(!sec){msg.textContent='❌ Isi jawaban keamanan dulu!';msg.className='feedback no';return;}if(users[nama]){msg.textContent='❌ Nama sudah terdaftar!';msg.className='feedback no';return;}if(nama===OWNER_NAME){msg.textContent='❌ Nama ini khusus owner!';msg.className='feedback no';return;}users[nama]={password:await hashPass(pass),coin:0,clue:0,level:1,score:0,role:'new',createdAt:new Date().toLocaleDateString('id-ID'),security:sec,avatar:'😎'};saveUsers();localStorage.removeItem(LS_CURRENT);msg.textContent='✅ Berhasil daftar! Silakan login.';msg.className='feedback ok';setTimeout(showUserLogin,800);}
+async function doForgot(){const nama=document.getElementById('forgotName').value.trim().toLowerCase();const jawab=document.getElementById('forgotSecurity').value.trim().toLowerCase();const np=document.getElementById('forgotNewPass').value;const msg=document.getElementById('forgotMsg');if(!users[nama]){msg.textContent='❌ Akun tidak ditemukan!';msg.className='feedback no';return;}if(!users[nama].security){msg.textContent='❌ Akun lama belum punya pertanyaan keamanan, minta admin reset!';msg.className='feedback no';return;}if(users[nama].security!==jawab){msg.textContent='❌ Jawaban keamanan salah!';msg.className='feedback no';return;}if(!np||np.length<6){msg.textContent='❌ Password baru min 6!';msg.className='feedback no';return;}users[nama].password=await hashPass(np);saveUsers();msg.textContent='✅ Password berhasil direset! Silakan login.';msg.className='feedback ok';setTimeout(showUserLogin,1000);}
+function logoutUser(){stopBacksound();currentUser=null;saveCurrent();document.getElementById('ownerCheatBtn').classList.add('hidden');document.getElementById('cheatBox').classList.add('hidden');showMenu();}
+function getLeaderboard(){return Object.entries(users).map(([name,u])=>({name,...u})).sort((a,b)=>(b.score||0)-(a.score||0)||(b.level||1)-(a.level||1));}
+function showLeaderboard(fromMenu){fromLobby=!fromMenu;hideAll();document.getElementById('leaderboardView').classList.remove('hidden');renderLeaderboard();}
+function backFromLeaderboard(){if(fromLobby) showLobby();else showMenu();}
+function renderLeaderboard(){const list=document.getElementById('leaderboardList');const lb=getLeaderboard();list.innerHTML='';if(!lb.length){list.innerHTML='<p style="color:#94a3b8;text-align:center">Belum ada pemain.</p>';return;}lb.slice(0,10).forEach((p,i)=>{const d=document.createElement('div');d.className='lb-item'+(p.name===currentUser?' me':'');const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'.';d.innerHTML=`<div><b>${medal} ${escapeHtml(p.name)}</b> <span class="${roleClass(p.role)}">${roleName(p.role)}</span><div style="font-size:.75rem;color:#94a3b8">Lv.${p.level||1} · 🪙 ${(p.coin||0).toLocaleString('id-ID')}</div></div><b>${p.score||0} pts</b>`;list.appendChild(d);});}
+function showLobby(){stopBacksound();if(!currentUser){showMenu();return;}hideAll();document.getElementById('lobbyView').classList.remove('hidden');document.getElementById('lobbyUser').textContent=currentUser;updateLobby();renderDaily();updateCheatBtn();}
+function updateLobby(){const u=users[currentUser];if(!u) return;document.getElementById('lobbyCoin').textContent='🪙 '+(u.coin||0).toLocaleString('id-ID');document.getElementById('lobbyClue').textContent='💡 '+(u.clue||0);const rb=document.getElementById('lobbyRole');rb.textContent=roleName(u.role);rb.className=roleClass(u.role);}
+function claimDaily(){const u=users[currentUser];const today=new Date().toDateString();if(u.lastDaily===today){alert('Udah diklaim hari ini! Balik lagi besok ya 😎');return;}const yesterday=new Date(Date.now()-86400000).toDateString();let streak=1;if(u.lastDaily===yesterday) streak=(u.dailyStreak||0)+1;let reward=50+(streak-1)*20;if(streak>=7) reward+=200;u.coin=(u.coin||0)+reward;u.lastDaily=today;u.dailyStreak=streak;saveUsers();updateLobby();renderDaily();alert(`🎉 Daily Day-${streak}!\nDapet +${reward} coin!`);}
+function renderDaily(){const u=users[currentUser];const today=new Date().toDateString();const btn=document.getElementById('dailyBtn');const txt=document.getElementById('dailyText');if(!u||!btn) return;if(u.lastDaily===today){txt.textContent=`Udah diklaim! Streak kamu: ${u.dailyStreak||1} hari 🔥`;btn.textContent='✅ Sudah Diklaim';btn.disabled=true;}else{const streak=(u.lastDaily===new Date(Date.now()-86400000).toDateString())?(u.dailyStreak||0)+1:1;txt.textContent=`Hari ke-${streak} | Hadiah: +${50+(streak-1)*20} coin`;btn.textContent='🎁 Klaim Hadiah';btn.disabled=false;}}
+function showProfile(){if(!currentUser) return;hideAll();document.getElementById('profileView').classList.remove('hidden');const u=users[currentUser];const lb=getLeaderboard();const rank=lb.findIndex(x=>x.name===currentUser)+1;document.getElementById('profileAvatar').textContent=u.avatar||currentUser.charAt(0).toUpperCase();document.getElementById('profileName').textContent=currentUser;const pr=document.getElementById('profileRole');pr.textContent=roleName(u.role);pr.className=roleClass(u.role);document.getElementById('profileLevel').textContent=u.level||1;document.getElementById('profileScore').textContent=u.score||0;document.getElementById('profileCoin').textContent=(u.coin||0).toLocaleString('id-ID');document.getElementById('profileClue').textContent=u.clue||0;document.getElementById('profileRank').textContent=rank>0?'#'+rank:'-';document.getElementById('profileJoined').textContent='Bergabung: '+(u.createdAt||'-');let btn=document.getElementById('profileAdminBtn');if(!btn){btn=document.createElement('button');btn.id='profileAdminBtn';btn.textContent='🔐 Buka Panel Admin';btn.onclick=showAdminPanel;document.getElementById('profileView').insertBefore(btn,document.getElementById('profileNewPass'));}btn.style.display=canAccessAdmin()?'block':'none';}
+function changeAvatar(emoji){users[currentUser].avatar=emoji;saveUsers();document.getElementById('profileAvatar').textContent=emoji;document.getElementById('profileMsg').textContent='✅ Avatar diganti jadi '+emoji;document.getElementById('profileMsg').className='feedback ok';}
+async function changePassword(){const np=document.getElementById('profileNewPass').value;const msg=document.getElementById('profileMsg');if(!np||np.length<6){msg.textContent='❌ Password baru min 6 karakter!';msg.className='feedback no';return;}users[currentUser].password=await hashPass(np);saveUsers();document.getElementById('profileNewPass').value='';msg.textContent='✅ Password berhasil diganti!';msg.className='feedback ok';}
+function showShop(){hideAll();document.getElementById('shopView').classList.remove('hidden');renderShop();const u=users[currentUser];document.getElementById('shopCoin').textContent='🪙 '+(u.coin||0).toLocaleString('id-ID');document.getElementById('shopClue').textContent='💡 '+(u.clue||0);}
+function renderShop(){const list=document.getElementById('shopList');list.innerHTML='';SHOP_ITEMS.forEach(it=>{const d=document.createElement('div');d.className='shop-item';d.innerHTML=`<div><b>${it.name}</b><div style="font-size:.8rem;color:#94a3b8">${it.desc}</div><div style="color:#fbbf24;font-weight:600">🪙 ${it.price.toLocaleString('id-ID')}</div></div><button class="success" onclick="buyItem('${it.id}')">Beli</button>`;list.appendChild(d);});}
+function buyItem(id){const item=SHOP_ITEMS.find(x=>x.id===id);const u=users[currentUser];const msg=document.getElementById('shopMsg');if((u.coin||0)<item.price){msg.textContent='❌ Coin tidak cukup!';msg.className='feedback no';return;}u.coin-=item.price;u.clue=(u.clue||0)+item.amount;saveUsers();msg.textContent=`✅ Berhasil beli ${item.name}!`;msg.className='feedback ok';showShop();}
+function showRoleView(){hideAll();document.getElementById('roleView').classList.remove('hidden');renderRole();const u=users[currentUser];document.getElementById('roleCoin').textContent='🪙 '+(u.coin||0).toLocaleString('id-ID');const rc=document.getElementById('roleCurrent');rc.textContent=roleName(u.role);rc.className=roleClass(u.role);}
+function renderRole(){const list=document.getElementById('roleList');const u=users[currentUser];list.innerHTML='';const cur=roleIndex(u.role);ROLES.forEach((r,idx)=>{const d=document.createElement('div');d.className='shop-item';let btn='';if(idx===cur) btn='<button class="secondary" disabled>Aktif</button>';else if(!r.buyable) btn='<button class="secondary" disabled style="opacity:.5">⛔ Tidak bisa dibeli</button>';else if(idx<cur) btn='<button class="secondary" disabled style="opacity:.5">Terlalu rendah</button>';else btn=`<button class="success" onclick="buyRole('${r.name}')">Tukar</button>`;d.innerHTML=`<div><span class="${roleClass(r.name)}">${r.name}</span><div style="font-size:.8rem;color:#94a3b8">${r.buyable?('Harga: 🪙 '+r.price.toLocaleString('id-ID')):'Hanya diberikan oleh owner / super admin'}</div></div>${btn}`;list.appendChild(d);});}
+function buyRole(t){const u=users[currentUser];const msg=document.getElementById('roleMsg');const ti=roleIndex(t),ci=roleIndex(u.role);const target=ROLES[ti];if(!target.buyable){msg.textContent='❌ Role ini tidak bisa dibeli!';msg.className='feedback no';return;}if(ti<=ci){msg.textContent='❌ Role target lebih rendah/sama.';msg.className='feedback no';return;}if((u.coin||0)<target.price){msg.textContent='❌ Coin tidak cukup!';msg.className='feedback no';return;}u.coin-=target.price;u.role=t;saveUsers();msg.textContent=`✅ Role berhasil ditukar ke ${t}!`;msg.className='feedback ok';showRoleView();}
+function showWorldMap(){stopBacksound();hideAll();document.getElementById('worldMapView').classList.remove('hidden');document.getElementById('mapUser').textContent=currentUser;const u=users[currentUser];document.getElementById('mapCoin').textContent='🪙 '+(u.coin||0).toLocaleString('id-ID');document.getElementById('mapClue').textContent='💡 '+(u.clue||0);const rb=document.getElementById('mapRole');rb.textContent=roleName(u.role);rb.className=roleClass(u.role);renderWorlds();}
+function renderWorlds(){const list=document.getElementById('worldList');list.innerHTML='';const lvl=users[currentUser].level||1;WORLDS.forEach(w=>{const [s,e]=w.range;const unlocked=lvl>=s,done=lvl>e;const d=document.createElement('div');d.className='world-item'+(unlocked?'':' locked');d.innerHTML=`<div><div style="font-size:.75rem;color:#94a3b8">Dunia ${w.id} · Level ${s}-${e}</div><b>${w.name}</b></div><div>${done?'✅ Selesai':unlocked?'▶️':'🔒'}</div>`;if(unlocked&&!done) d.onclick=()=>{state.level=s;startGame();};list.appendChild(d);});}
+function showAdminPanel(){if(!canAccessAdmin()){alert('⛔ Hanya admin ke atas yang bisa buka panel ini!');return;}hideAll();document.getElementById('adminView').classList.remove('hidden');document.getElementById('adminWho').textContent=`Login sebagai ${currentUser} (${roleName(users[currentUser].role)})`;const canCreate=canManageUsers();document.getElementById('createLocked').classList.toggle('hidden',canCreate);document.getElementById('createForm').style.display=canCreate?'block':'none';renderAdminList();renderUsersList();switchTab('list');}
+function switchTab(t){['list','add','users','create'].forEach(k=>{document.getElementById(k+'Tab').classList.toggle('hidden',k!==t);document.getElementById('tab'+k.charAt(0).toUpperCase()+k.slice(1)).classList.toggle('active',k===t);});}
+function renderAdminList(){const list=document.getElementById('adminList');list.innerHTML='';soal.forEach((s,i)=>{const d=document.createElement('div');d.className='admin-item';d.innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px"><div><b>Lv.${s.level}</b> — ${escapeHtml(s.q).slice(0,60)}<div style="color:#4ade80;font-size:.8rem">Jawaban: ${escapeHtml(s.a)}</div></div><button class="small danger" onclick="hapusSoal(${i})">Hapus</button></div>`;list.appendChild(d);});}
+function hapusSoal(i){if(confirm('Hapus soal ini?')){soal.splice(i,1);saveSoal();renderAdminList();}}
+function addSoal(){const lvl=parseInt(document.getElementById('newLevel').value);const q=document.getElementById('newQuestion').value.trim();const a=document.getElementById('newAnswer').value.trim();const h=document.getElementById('newHint').value.trim();const msg=document.getElementById('addMsg');if(!lvl||lvl<1||lvl>110){msg.textContent='❌ Level harus 1-110';msg.className='feedback no';return;}if(!q||!a){msg.textContent='❌ Soal & jawaban wajib!';msg.className='feedback no';return;}const idx=soal.findIndex(s=>s.level===lvl);const item={level:lvl,q,a,h:h||'Tidak ada petunjuk.'};if(idx>=0){if(!confirm(`Level ${lvl} sudah ada. Ganti?`)) return;soal[idx]=item;}else soal.push(item);soal.sort((x,y)=>x.level-y.level);saveSoal();msg.textContent='✅ Soal tersimpan!';msg.className='feedback ok';renderAdminList();}
+function resetSoal(){if(confirm('Reset soal ke default?')){soal=JSON.parse(JSON.stringify(DEFAULT_SOAL));saveSoal();renderAdminList();}}
+function renderUsersList(){const list=document.getElementById('usersList');list.innerHTML='';Object.keys(users).forEach(nama=>{const u=users[nama];const d=document.createElement('div');d.className='admin-item';d.innerHTML=`<b>${escapeHtml(nama)}</b> <span class="${roleClass(u.role)}">${roleName(u.role)}</span> <span>🪙 ${(u.coin||0).toLocaleString('id-ID')}</span> <span>💡 ${u.clue||0}</span><div style="color:#94a3b8;font-size:.75rem">Lv.${u.level||1} · Skor ${u.score||0}</div><div class="coin-row"><input type="number" id="coin_${nama}" placeholder="Coin"><button class="small success" onclick="addCoin('${nama}')">+ Coin</button><button class="small secondary" onclick="setCoin('${nama}')">Set</button></div><div class="coin-row"><select id="role_${nama}"><option value="new">new</option><option value="intermediate">intermediate</option><option value="pro">pro</option><option value="king">king</option><option value="admin">admin</option><option value="super admin">super admin</option><option value="owner">owner</option></select><button class="small success" onclick="setRole('${nama}')">Set Role</button></div>`;list.appendChild(d);document.getElementById('role_'+nama).value=roleName(u.role);});}
+function addCoin(n){const v=parseInt(document.getElementById('coin_'+n).value);if(!v||v<=0) return alert('Masukkan coin positif');users[n].coin=(users[n].coin||0)+v;saveUsers();renderUsersList();}
+function setCoin(n){const v=parseInt(document.getElementById('coin_'+n).value);if(isNaN(v)||v<0) return alert('Coin >=0');users[n].coin=v;saveUsers();renderUsersList();}
+function setRole(n){users[n].role=document.getElementById('role_'+n).value;saveUsers();renderUsersList();}
+async function adminCreateUser(){if(!canManageUsers()){alert('⛔ Hanya super admin & owner!');return;}const nama=document.getElementById('createName').value.trim().toLowerCase();const pass=document.getElementById('createPass').value;const role=document.getElementById('createRole').value;const coin=parseInt(document.getElementById('createCoin').value)||0;const msg=document.getElementById('createMsg');if(!validName(nama)){msg.textContent='❌ Nama tidak valid!';msg.className='feedback no';return;}if(!pass||pass.length<6){msg.textContent='❌ Password min 6!';msg.className='feedback no';return;}if(users[nama]){msg.textContent='❌ Nama sudah ada';msg.className='feedback no';return;}users[nama]={password:await hashPass(pass),coin,clue:0,level:1,score:0,role,createdAt:new Date().toLocaleDateString('id-ID'),avatar:'😎',security:'admin'};saveUsers();msg.textContent=`✅ Akun ${nama} dibuat (${role})`;msg.className='feedback ok';renderUsersList();}
+function startGame(){loadSoal();syncState();state.clueUsedThisLevel=0;hideAll();document.getElementById('gameView').classList.remove('hidden');document.getElementById('welcomeText').textContent=`👋 Halo, ${currentUser}!`;playBacksound();renderQuestion();}
+function getSoal(l){return soal.find(s=>s.level===l)||null;}
+function getWorld(l){return WORLDS.find(w=>l>=w.range[0]&&l<=w.range[1])||WORLDS[0];}
+function renderQuestion(){const s=getSoal(state.level);const w=getWorld(state.level);document.getElementById('clueHints').innerHTML='';document.getElementById('gameMsg').textContent='';document.getElementById('answerInput').value='';document.getElementById('lvlNow').textContent=state.level;const u=users[currentUser];document.getElementById('coinBadge').textContent='🪙 '+(u.coin||0).toLocaleString('id-ID');document.getElementById('clueBadge').textContent='💡 '+(u.clue||0);const rb=document.getElementById('gameRole');rb.textContent=roleName(u.role);rb.className=roleClass(u.role);document.getElementById('progBar').style.width=(state.level/110*100)+'%';if(!s){document.getElementById('questionText').textContent=`⚠️ Soal level ${state.level} belum ada.`;return;}document.getElementById('questionText').textContent=s.q;document.getElementById('worldTitle').textContent=`🌍 ${w.name} - Dunia ${w.id}`;document.getElementById('answerInput').focus();}
+function normalize(s){return String(s).toLowerCase().trim().replace(/\s+/g,' ').replace(/[.,!?;:'"]/g,'');}
+function submitAnswer(){const s=getSoal(state.level);const msg=document.getElementById('gameMsg');if(!s) return;const input=normalize(document.getElementById('answerInput').value);if(!input){msg.textContent='⚠️ Ketik jawaban dulu!';msg.className='feedback no';return;}const alts=normalize(s.a).split(' atau ').map(x=>x.trim());if(!alts.some(a=>input===a||input.includes(a))){msg.textContent='❌ Salah, coba lagi!';msg.className='feedback no';return;}const u=users[currentUser];let reward=Math.max(30,100-state.clueUsedThisLevel*10);u.coin=(u.coin||0)+reward;let poin=Math.max(5,20-state.clueUsedThisLevel*3);state.score+=poin;saveState();msg.textContent=`✅ Benar! +${reward} coin, +${poin} skor`;msg.className='feedback ok';setTimeout(()=>{if(state.level>=110){alert(`🎉 SELAMAT! 110 level selesai!\nSkor: ${state.score}`);showWorldMap();}else if(state.level%10===0){alert(`🏆 Dunia ${getWorld(state.level).id} selesai!`);state.level++;state.clueUsedThisLevel=0;saveState();showWorldMap();}else{state.level++;state.clueUsedThisLevel=0;saveState();renderQuestion();}},900);}
+function skipLevel(){const u=users[currentUser];const msg=document.getElementById('gameMsg');if((u.coin||0)<SKIP_COST){msg.textContent=`❌ Butuh ${SKIP_COST} coin!`;msg.className='feedback no';return;}u.coin-=SKIP_COST;saveUsers();msg.textContent=`⏭️ Skip! -${SKIP_COST} coin`;msg.className='feedback ok';setTimeout(()=>{if(state.level>=110) showWorldMap();else{const fw=state.level%10===0;state.level++;state.clueUsedThisLevel=0;saveState();if(fw) showWorldMap();else renderQuestion();}},700);}
+function useClue(){
+  const u=users[currentUser];const s=getSoal(state.level);const msg=document.getElementById('gameMsg');
+  if(state.clueUsedThisLevel>=5){msg.textContent='⛔ Udah 5x minta clue di soal ini! Jawab sendiri atau Skip (30 🪙)';msg.className='feedback no';return;}
+  if((u.clue||0)<=0){msg.textContent='⚠️ Clue habis! Beli di Shop dulu.';msg.className='feedback no';return;}
+  const hints=(s.h||'').split('|').map(x=>x.trim()).filter(Boolean);const jawaban=s.a;
+  u.clue-=1;state.clueUsedThisLevel++;saveUsers();
+  let teksClue='';
+  if(state.clueUsedThisLevel<=hints.length){teksClue=hints[state.clueUsedThisLevel-1];}
+  else if(state.clueUsedThisLevel===4){teksClue=`Huruf depannya: "${jawaban.charAt(0).toUpperCase()}"`;}
+  else if(state.clueUsedThisLevel===5){teksClue=`Jawabannya ada ${jawaban.length} huruf, huruf ke-2: "${jawaban.charAt(1).toUpperCase()}" - Ini clue TERAKHIR!`;}
+  const d=document.createElement('div');d.className='clue-line';d.textContent=`💡 Clue ${state.clueUsedThisLevel}/5: ${teksClue}`;document.getElementById('clueHints').appendChild(d);
+  document.getElementById('clueBadge').textContent='💡 '+u.clue;
+  if(state.clueUsedThisLevel>=5){msg.textContent='Ini clue terakhir! Abis ini gak bisa minta clue lagi di soal ini.';}
+  else{msg.textContent=`Clue dipakai! Sisa stok: ${u.clue} | Sisa di soal ini: ${5-state.clueUsedThisLevel}x`;}
+  msg.className='feedback ok';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&quot;',"'":'&#39;'}[m]));}
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(!document.getElementById('gameView').classList.contains('hidden')){e.preventDefault();submitAnswer();}});
+
+// ===== CHEAT OWNER - INVIS DI ORANG LAIN =====
+function updateCheatBtn(){ const b=document.getElementById('ownerCheatBtn'); if(currentUser && roleName(users[currentUser]?.role)==='owner') b.classList.remove('hidden'); else b.classList.add('hidden'); }
+function toggleCheat(){ if(roleName(users[currentUser]?.role)!=='owner') return alert('⛔ Khusus owner!'); document.getElementById('cheatBox').classList.toggle('hidden'); }
+function cariCheat(){
+  const no=parseInt(document.getElementById('cheatSearch').value);
+  const box=document.getElementById('cheatResult');
+  if(!no) return box.innerHTML='<p style="color:#94a3b8;text-align:center">Ketik nomor 1-110...</p>';
+  const s=getSoal(no);
+  if(!s) return box.innerHTML='Soal belum ada!';
+  box.innerHTML=`<div style="background:#1e293b;padding:12px;border-radius:10px"><b style="color:#fbbf24">Level ${s.level}</b><div style="margin:8px 0">${escapeHtml(s.q)}</div><div style="color:#4ade80;font-weight:700">🔑 Jawaban: ${escapeHtml(s.a)}</div><div style="color:#7dd3fc;font-size:.8rem;margin-top:6px">💡 Hint: ${escapeHtml(s.h)}</div><button style="margin-top:10px" onclick="navigator.clipboard.writeText('${s.a}');alert('Ke-salin!')">📋 Salin Jawaban</button></div>`;
+}
+
+// ===== CHAT GLOBAL 0,5 DETIK - NTFY =====
+const TOPIC='teka-teki-bhann-chat';
+let chatUdah=new Set();
+function toggleChatG(){ document.getElementById('chatG').classList.toggle('hidden'); }
+async function kirimChatG(){
+  const inp=document.getElementById('chatGInput');
+  let text=inp.value.trim(); if(!text) return;
+  if(!currentUser) return alert('Login dulu!');
+  await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:JSON.stringify({user:currentUser,role:roleName(users[currentUser]?.role),text})});
+  inp.value='';
+}
+async function cekChatBaru(){
+  try{
+    const res=await fetch('https://ntfy.sh/'+TOPIC+'/json?since=all&poll=1');
+    const lines=(await res.text()).trim().split('\n');
+    const list=document.getElementById('chatGList');
+    lines.forEach(line=>{ try{
+      const m=JSON.parse(line); if(m.event!=='message'||!m.message) return; if(chatUdah.has(m.id)) return; chatUdah.add(m.id);
+      const c=JSON.parse(m.message); const isMe=c.user===currentUser; const isOwner=c.role==='owner';
+      list.innerHTML+=`<div style="align-self:${isMe?'flex-end':'flex-start'};max-width:85%;background:${isOwner?'#ec4899':isMe?'#22c55e':'#334155'};padding:8px 10px;border-radius:12px"><b style="font-size:.75rem">${isOwner?'🗿 ':''}${escapeHtml(c.user)}</b><br>${escapeHtml(c.text)}</div>`;
+      list.scrollTop=list.scrollHeight;
+    }catch(e){} });
+  }catch(e){}
+}
+setInterval(cekChatBaru,500); cekChatBaru();
+
+loadSoal();loadUsers();
+ensureOwnerAccount().then(()=>{loadCurrent();showMenu();updateCheatBtn();});
+</script>
+</body>
+</html>
